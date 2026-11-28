@@ -56,4 +56,18 @@
         margin-top: 0.5rem;
     }
 
+    .project-star {
+        cursor: pointer;
+        margin-right: 0.5rem;
+        color: gray;
+
+        &:hover {
+            color: gold;
+        }
+    }
+
+    .starred {
+        color: gold;
+    }
+
 }

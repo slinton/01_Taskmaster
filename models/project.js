@@ -129,6 +129,18 @@ export class Project {
         return count;
     } 
 
+    getSubprojectCount(filter = () => true) {
+        return this._subprojects.filter(filter).length;
+    }
+
+    getAllSubprojectCount(filter = () => true) {
+        let count = this._subprojects.filter(filter).length;
+        for (const subproject of this._subprojects) {
+            count += subproject.getAllSubprojectCount(filter);
+        }
+        return count;
+    }
+
     getCompletionDescription() {
         const total = this.getAllTaskCount();
         const complete = this.getAllTaskCount(task => task.completed);
@@ -138,8 +150,11 @@ export class Project {
     getAllSubprojects(filter = () => true) {
         const subprojects = [];
         for (const subproject of this._subprojects) {
-            if (!filter(subproject)) continue;
-            subprojects.push(subproject);
+            //if (!filter(subproject)) continue;
+            if (filter(subproject)) {
+                subprojects.push(subproject);
+            }
+            //subprojects.push(subproject);
             subprojects.push(...subproject.getAllSubprojects(filter));
         }
         return subprojects;
@@ -213,6 +228,13 @@ export class Project {
         const uncompletedSubprojects = this._subprojects.filter(subproject => subproject.state !== ProjectState.COMPLETED);
         const completedSubprojects = this._subprojects.filter(subproject => subproject.state === ProjectState.COMPLETED);
         this._subprojects = [...uncompletedSubprojects, ...completedSubprojects];
+    }
+
+    logProjectHierarchy(indent = 0) {
+        console.log(`${' '.repeat(indent)}Project: ${this.name}, State: ${this.state}, Starred: ${this.starred}`);
+        for (const subproject of this._subprojects) {
+            subproject.logProjectHierarchy(indent + 3);
+        }
     }
 
     static createDummyProject(i = 0, depth = 3) {

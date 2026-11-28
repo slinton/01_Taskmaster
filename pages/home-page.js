@@ -1,7 +1,6 @@
 //
 // View for overall project properties
 //
-import { Toolbar } from "../views/toolbar.js";
 import { ProjectTreeView } from "../views/project-tree-view.js";
 import { ProjectPropertiesView } from "../views/project-properties-view.js";
 import { SubprojectsView } from "../views/subprojects-view.js";

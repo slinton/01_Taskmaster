@@ -99,6 +99,33 @@ export class ProjectPropertiesView {
         return stateDisplay;
     }
 
+    createHeader() {
+        const star = document.createElement('span');
+        star.classList.add('project-star');
+        this.displayStar(star);
+        star.addEventListener('click', () => {
+            if (this._project) {
+                this._project.starred = !this._project.starred;
+                this.displayStar(star);
+                eventBus.publish('project-tree-changed', this._projectTree, this);
+            }
+        });
+        const header = document.createElement('h1');
+        header.textContent = `Project: ${this._project ? this._project.name : 'NA'}`;
+        header.prepend(star);
+        return header;
+    }
+
+    displayStar(star) {
+        if (this._project.starred) {
+            star.textContent = '★';
+            star.classList.add('starred');
+        } else {
+            star.textContent = '☆';
+            star.classList.remove('starred');
+        }
+    }
+
     // Render the project properties view
     render() {
         console.log(`ProjectPropertiesView: Rendering`);
@@ -116,9 +143,7 @@ export class ProjectPropertiesView {
         this._container.append(this.createBreadcrumbs());
 
         // Header
-        const header = document.createElement('h1');
-        header.textContent = `Project: ${this._project ? this._project.name : 'NA'}`
-        this._container.append(header);
+        this._container.append(this.createHeader());
 
         if (this._project.hasImmediateTasks()) {
             // Completion description

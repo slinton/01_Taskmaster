@@ -1,12 +1,18 @@
 #summary-page {
     padding: 2rem;
 
+    .summary-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
     h1 {
         font-size: 2rem;
         margin-bottom: 0.5rem;
     }
 
-    #project-list {
+    .project-list {
         display: flex;
         flex-direction: column;
         gap: 1rem;
