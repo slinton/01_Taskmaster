@@ -10,7 +10,7 @@ export class PersistenceService {
 
         // Auto-save on project tree changes
         eventBus.subscribe('project-tree-changed', (projectTree, publisher) => {
-            console.info(`PersistenceService: project-tree-changed event received. publisher is me ${publisher === this}`);
+            console.debug(`PersistenceService: project-tree-changed event received.`);
             if (this === publisher) return;
             this._projectTree = projectTree;
             // Note: toolbar read from either results in writing back to both.
@@ -22,7 +22,6 @@ export class PersistenceService {
     async readOnStartup() {
         // Attempt to read from Firebase first
         this._projectTree = await this.readFromFirebase();
-        console.info(`PersistenceService:readOnStartup - read from firebase success = ${this._projectTree != null}`)
         if (this._projectTree !== null) {
             this.writeToLocalStorage(this._projectTree);
             eventBus.publish('project-tree-changed', this._projectTree, this);
@@ -31,7 +30,6 @@ export class PersistenceService {
 
         // Firebase read failed, try local storage next
         this._projectTree = this.readFromLocalStorage();
-        console.info(`PersistenceService:readOnStartup - read from localStorage success = ${this._projectTree != null}`)
         if (this._projectTree !== null) {
             await this.writeToFirebase(this._projectTree);
             eventBus.publish('project-tree-changed', this._projectTree, this);

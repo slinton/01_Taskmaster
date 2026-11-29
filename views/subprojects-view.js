@@ -167,7 +167,6 @@ export class SubprojectsView {
         this._container.appendChild(itemsList);
 
         this._project.subprojects.forEach(subproject => {
-            console.info(`Creating subproject div for: ${subproject.name}`);
             const subprojectDiv = this.createSubprojectDiv(subproject);
             itemsList.appendChild(subprojectDiv);
         });

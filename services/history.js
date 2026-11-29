@@ -35,8 +35,7 @@ export class History {
 
             this._stack.push(state);
             this._index++;
-            console.info(`History:push; index = ${this._index}`);
-            //entBus.publish('history-changed', this._index, this);
+            console.info(`History: Push, index = ${this._index}`);
         }
         else {
             console.error(`****History: No project tree available to push.`);
