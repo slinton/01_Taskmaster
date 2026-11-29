@@ -108,6 +108,7 @@ export class SummaryPage {
 
     shouldShowActive(project) {
         if (project.state !== ProjectState.ACTIVE) return false;
+        if (project.starred) return false;
         if (project.getTaskCount(task => !task.completed) === 0) return false;
         return true;
     }
