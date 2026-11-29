@@ -28,7 +28,7 @@ export class History {
             // Skip if new state is unchanged
             if (this._index >= 0 &&
                 JSON.stringify(state) === JSON.stringify(this._stack[this._index])) {
-                console.log(`History:push No Changes; index = ${this._index}`);
+                console.log(`***** History:push No Changes; index = ${this._index}`);
                 // this.printStack();
                 return; 
             }
@@ -57,7 +57,6 @@ export class History {
             const state = this._stack[this._index]; // last saved state
             this._projectTree = ProjectTree.fromObject(JSON.parse(state));
             eventBus.publish('project-tree-changed', this._projectTree, this);
-            eventBus.publish('history-changed', this._index, this);
         }
         else {
             console.log(`****History: Cannot undo, already at the earliest state.`);
@@ -70,7 +69,6 @@ export class History {
             const state = this._stack[this._index];
             this._projectTree = ProjectTree.fromObject(JSON.parse(state));
             eventBus.publish('project-tree-changed', this._projectTree, this);
-            eventBus.publish('history-changed', this._index, this);
         }
         else {
             console.log(`****History: Cannot redo, already at the latest state.`);

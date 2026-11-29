@@ -24,6 +24,9 @@ export class TasksView {
 
         eventBus.subscribe('project-tree-changed', (projectTree, _publisher) => {
             if (!projectTree) return;
+            if (this === _publisher) {
+                console.log('SELF PUBLISHER');
+            }
             this._projectTree = projectTree;
             this._project = projectTree.selectedProject;
             this.render();
@@ -113,8 +116,12 @@ export class TasksView {
         taskNameInput.type = 'text';
         taskNameInput.value = task.name;
         taskNameInput.addEventListener('blur', () => {
-            task.name = taskNameInput.value;
-            eventBus.publish('project-tree-changed', this._projectTree, this);
+            const newName = taskNameInput.value.trim();
+            if (newName !== '' && newName !== task.name) {
+                task.name = newName;
+                eventBus.publish('project-tree-changed', this._projectTree, this);
+            }
+            
         });
         taskNameInput.addEventListener('keydown', (event) => {
             if (event.key === 'Enter') {

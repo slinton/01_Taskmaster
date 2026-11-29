@@ -18,16 +18,20 @@ export class HomePage {
         this._tasksView = new TasksView('tasks-view');
         this._messageView = new MessageView('message-view');
 
+        this._hidden = true;
+
         eventBus.subscribe('show-page', (pageId, _publisher) => {
             console.log(`Received show-page, id = ${pageId}`);
             console.log()
             if (this._container.id === pageId) {
                 console.log('HomePage showing');
                 this._container.classList.remove('hidden');
+                this._hidden = false;
             }
             else {
                 console.log('HomePage hiding');
                 this._container.classList.add('hidden')
+                this._hidden = true;
             }
         });
     }

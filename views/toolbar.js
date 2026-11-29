@@ -6,8 +6,9 @@ export class Toolbar {
     constructor(containerId = "toolbar") {
         this._container = document.getElementById(containerId);
         this._projectTree = null;
-
-        eventBus.subscribe('history-changed', (_index, _publisher) => {
+     
+        eventBus.subscribe('project-tree-changed', (projectTree, _publisher) => {
+            this._projectTree = projectTree;
             this.render();
         });
     }

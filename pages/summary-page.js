@@ -10,9 +10,11 @@ export class SummaryPage {
     constructor(containerId = 'summary-page') {
         this._projectTree = null;
         this._container = document.querySelector(`#${containerId}`);
+        this._hidden = true;
 
         eventBus.subscribe('project-tree-changed', (projectTree, _publisher) => {
             this._projectTree = projectTree;
+            if (this._hidden) return;
             this.render();
         });
 
@@ -22,10 +24,13 @@ export class SummaryPage {
             if (this._container.id === pageId) {
                 console.log('SummaryPage showing');
                 this._container.classList.remove('hidden');
+                this._hidden = false;
+                this.render();
             }
             else {
                 console.log('SummaryPage hiding');
                 this._container.classList.add('hidden')
+                this._hidden = true;
             }
         });
     }
@@ -42,7 +47,6 @@ export class SummaryPage {
     }
 
     createStarredProjectsList() {
-        console.log('>>>>> Creating starred projects list');
         const starredProjectList = document.createElement('div');
 
         const heading = document.createElement('h1');
@@ -64,8 +68,6 @@ export class SummaryPage {
 
         const rootProject = this._projectTree.rootProject;
         const starredProjects = rootProject.getAllSubprojects(p => this.shouldShowStarred(p));
-        console.log(`StarredProjectsView: Found ${starredProjects.length} starred projects`);
-
         const maxProjectsToShow = 3;
         const maxTasksToShow = 3;
         for (let j = 0; j < Math.min(maxProjectsToShow, starredProjects.length); j++) {
@@ -74,7 +76,6 @@ export class SummaryPage {
             projectItem.className = 'project-item';
             projectItem.textContent = `${project.name}`;
             projectItem.addEventListener('click', () => {
-                console.log(`Project clicked: ${project.name}`);
                 this._projectTree.selectedProject = project;
                 eventBus.publish('project-tree-changed', this._projectTree, this);
                 eventBus.publish('show-page', 'home-page', this);
@@ -138,10 +139,9 @@ export class SummaryPage {
             return;
         }
 
-        // Get all active subprojects of the root project
+        // Get all active subprojects of the root project that should be shown
         const rootProject = this._projectTree.rootProject;
         const activeProjects = rootProject.getAllSubprojects(p => this.shouldShowActive(p));
-        console.log(`ActiveProjectsView: Found ${activeProjects.length} active projects`);
         activeProjects.sort((a, b) => a.getTaskCount(task => !task.completed) - b.getTaskCount(task => !task.completed));
         
         const maxProjectsToShow = 3;
@@ -189,7 +189,6 @@ export class SummaryPage {
     render() {
         const content = document.createElement('div');
         content.className = 'summary-content';
-        console.log(`ActiveProjectsView: Rendering`);
         this._container.replaceChildren();
 
         const starredProjectList = this.createStarredProjectsList(); 
