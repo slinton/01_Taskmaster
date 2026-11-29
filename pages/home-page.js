@@ -21,9 +21,9 @@ export class HomePage {
         this._hidden = true;
 
         eventBus.subscribe('show-page', (pageId, _publisher) => {
-            console.debug(`HomePage: eceived show-page "${pageId}"`);
+            console.warn(`HomePage: received show-page "${pageId}"`);
             if (this._container.id === pageId) {
-                console.info('HomePage: howing');
+                console.info('HomePage: showing');
                 this._container.classList.remove('hidden');
                 this._hidden = false;
             }

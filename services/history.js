@@ -75,12 +75,12 @@ export class History {
     }
 
     printStack() {
-        console.debug(`\n*****History: Printing stack *****`);
-        console.debug(`History: Stack size: ${this._stack.length}. Current index: ${this._index}`);
+        console.warn(`\n*****History: Printing stack *****`);
+        console.warn(`History: Stack size: ${this._stack.length}. Current index: ${this._index}`);
         this._stack.forEach((state, index) => {
-            console.debug(`History: Stack[${index}]:`, state);
+            console.warn(`History: Stack[${index}]:`, state);
         });
-        console.debug(`History size:`, this._stack.length);
+        console.warn(`History size:`, this._stack.length);
     }
 }
 

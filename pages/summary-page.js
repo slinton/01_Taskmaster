@@ -19,7 +19,7 @@ export class SummaryPage {
         });
 
         eventBus.subscribe('show-page', (pageId, _publisher) => {
-            console.debug(`SummaryPage: received show-page, "${pageId}"`);
+            console.warn(`SummaryPage: received show-page, "${pageId}"`);
             if (this._container.id === pageId) {
                 console.info('SummaryPage:showing');
                 this._container.classList.remove('hidden');

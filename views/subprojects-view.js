@@ -130,14 +130,14 @@ export class SubprojectsView {
             subprojectDiv.classList.add('selected');
             this._selectedDiv = subprojectDiv;
         }
-        subprojectDiv.addEventListener('click', () => {
+        subprojectDiv.addEventListener('click', (e) => {
             this._selectedSubproject = subproject;
             if (this._selectedDiv) {
                 this._selectedDiv.classList.remove('selected');
             }
             this._selectedDiv = subprojectDiv;
             subprojectDiv.classList.toggle('selected', true);
-            //bprojectNameInput.select();
+            e.stopPropagation()
         });
 
         subprojectDiv.addEventListener('dblclick', () => {
@@ -170,6 +170,7 @@ export class SubprojectsView {
             const subprojectDiv = this.createSubprojectDiv(subproject);
             itemsList.appendChild(subprojectDiv);
         });
+
         return itemsList;
     }
 
@@ -177,6 +178,14 @@ export class SubprojectsView {
     render() {
         console.info(`SubprojectsView: Rendering`);
         this._container.replaceChildren();
+
+        this._container.addEventListener('click', () => {
+            if (this._selectedDiv) {
+                this._selectedDiv.classList.remove('selected');
+            }
+            this._selectedDiv = null;
+            this._selectedSubproject = null;
+        });
 
         // Header
         const header = document.createElement('h2');

@@ -24,9 +24,6 @@ export class TasksView {
 
         eventBus.subscribe('project-tree-changed', (projectTree, _publisher) => {
             if (!projectTree) return;
-            if (this === _publisher) {
-                console.info('SELF PUBLISHER');
-            }
             this._projectTree = projectTree;
             this._project = projectTree.selectedProject;
             this.render();
@@ -102,7 +99,7 @@ export class TasksView {
             if (task.completed) {
                 this._project.changeStateToCompletedIfAllTasksCompleted();
             }
-            else  {
+            else {
                 this._project.changeStateToActiveIfAnyTaskNotCompleted();
             }
             eventBus.publish('project-tree-changed', this._projectTree, this);
@@ -121,7 +118,7 @@ export class TasksView {
                 task.name = newName;
                 eventBus.publish('project-tree-changed', this._projectTree, this);
             }
-            
+
         });
         taskNameInput.addEventListener('keydown', (event) => {
             if (event.key === 'Enter') {
@@ -164,13 +161,15 @@ export class TasksView {
             this._selectedDiv = taskDiv;
         }
         // Select the task when clicked
-        taskDiv.addEventListener('click', () => {
+        taskDiv.addEventListener('click', (e) => {
+            console.warn(`TasksView: clicked on task "${task.name}"`);
             this._selectedTask = task;
             if (this._selectedDiv) {
                 this._selectedDiv.classList.remove('selected');
             }
             this._selectedDiv = taskDiv;
             taskDiv.classList.toggle('selected', true);
+            e.stopPropagation()
         });
 
         // Checkbox for task completion
@@ -198,6 +197,7 @@ export class TasksView {
             const taskDiv = this.createTaskDiv(task);
             itemsList.appendChild(taskDiv);
         });
+
         return itemsList;
     }
 
@@ -205,6 +205,16 @@ export class TasksView {
     render() {
         console.info(`TasksView: Rendering`);
         this._container.replaceChildren();
+
+        // Deselect task when clicking on empty space in the container
+        this._container.addEventListener('click', () => {
+            console.warn('TasksView: clicked on empty space in container');
+            if (this._selectedDiv) {
+                this._selectedDiv.classList.remove('selected');
+            }
+            this._selectedDiv = null;
+            this._selectedTask = null;
+        });
 
         // Header
         const header = document.createElement('h2');

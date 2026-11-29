@@ -10,7 +10,7 @@ export class PersistenceService {
 
         // Auto-save on project tree changes
         eventBus.subscribe('project-tree-changed', (projectTree, publisher) => {
-            console.debug(`PersistenceService: project-tree-changed event received.`);
+            console.warn(`PersistenceService: project-tree-changed event received.`);
             if (this === publisher) return;
             this._projectTree = projectTree;
             // Note: toolbar read from either results in writing back to both.

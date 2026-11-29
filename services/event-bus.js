@@ -10,7 +10,7 @@ export class EventBus {
 
     publish(event, data, publisher = null) {
         if (this.#listeners[event]) {
-            console.debug(`Event publishing: ${event}`, data);
+            console.warn(`Event publishing: ${event}`, data);
             this.#listeners[event].forEach(callback => callback(data, publisher));
         }
     }
