@@ -111,8 +111,22 @@ export class ProjectPropertiesView {
             }
         });
         const header = document.createElement('h1');
-        header.textContent = `Project: ${this._project ? this._project.name : 'NA'}`;
+        header.textContent = `Project: `;
         header.prepend(star);
+
+        const projectNameInput = document.createElement('input');
+        projectNameInput.type = 'text';
+        projectNameInput.value = this._project ? this._project.name : '';
+        projectNameInput.classList.add('project-name-input');
+        projectNameInput.addEventListener('change', () => {
+            if (this._project) {
+                this._project.name = projectNameInput.value;
+                eventBus.publish('project-tree-changed', this._projectTree, this);
+            }
+        });
+
+        header.append(projectNameInput);
+
         return header;
     }
 

@@ -11,6 +11,16 @@
         margin-bottom: 0.5rem;
     }
 
+    .project-name-input {
+        font: inherit;
+        background: canvas;
+        border: none;
+        padding: 0.25rem 0.5rem;
+        margin-top: 0.5rem;
+        field-sizing: content;
+        min-width: 10rem;
+    }
+
     button {
         font-size: 0.75rem;
         font-weight: 700;
