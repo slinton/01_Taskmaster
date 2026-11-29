@@ -171,7 +171,6 @@ export class TasksView {
             }
             this._selectedDiv = taskDiv;
             taskDiv.classList.toggle('selected', true);
-            taskNameInput.select();
         });
 
         // Checkbox for task completion

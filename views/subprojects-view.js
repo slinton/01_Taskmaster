@@ -137,7 +137,7 @@ export class SubprojectsView {
             }
             this._selectedDiv = subprojectDiv;
             subprojectDiv.classList.toggle('selected', true);
-            subprojectNameInput.select();
+            //bprojectNameInput.select();
         });
 
         subprojectDiv.addEventListener('dblclick', () => {
