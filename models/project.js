@@ -231,7 +231,7 @@ export class Project {
     }
 
     logProjectHierarchy(indent = 0) {
-        console.log(`${' '.repeat(indent)}Project: ${this.name}, State: ${this.state}, Starred: ${this.starred}`);
+        console.info(`${' '.repeat(indent)}Project: ${this.name}, State: ${this.state}, Starred: ${this.starred}`);
         for (const subproject of this._subprojects) {
             subproject.logProjectHierarchy(indent + 3);
         }

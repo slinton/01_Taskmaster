@@ -23,7 +23,7 @@ export class FirebaseService {
                 body: JSON.stringify(envelope)
             });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            console.log('FirebaseService: Wrote project tree to Firebase.');
+            console.info('FirebaseService: Wrote project tree to Firebase.');
             eventBus.publish('message', 'Wrote project tree to Firebase.');
             return true;
         } catch (error) {
@@ -42,7 +42,7 @@ export class FirebaseService {
             if (raw == null) return new Error('No project tree found in Firebase');
 
             const parsed = JSON.parse(raw);
-            console.log('FirebaseService: Read project tree from Firebase:');
+            console.info('FirebaseService: Read project tree from Firebase:');
             eventBus.publish('message', 'Read project tree from Firebase.');
             return ProjectTree.fromObject(parsed.data);
            

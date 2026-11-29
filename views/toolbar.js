@@ -14,7 +14,7 @@ export class Toolbar {
     }
 
     render() {
-        console.log(`Toolbar: Rendering`);
+        console.info(`Toolbar: Rendering`);
         this._container.replaceChildren();
 
         // Home button
@@ -50,7 +50,7 @@ export class Toolbar {
         // Save to local storage
         const save_local_button = this.createButton({ icon: 'save', label: 'Save locally', title: 'Save locally' });
         save_local_button.addEventListener('click', () => {
-            console.log('Toolbar: Saving project tree to local storage.');
+            console.info('Toolbar: Saving project tree to local storage.');
             persistenceService.writeToLocalStorage(this._projectTree);
         });
         this._container.appendChild(save_local_button);
@@ -58,7 +58,7 @@ export class Toolbar {
         // Load from local storage
         const load_local_button = this.createButton({ icon: 'folder_open', label: 'Load locally', title: 'Load locally' });
         load_local_button.addEventListener('click', () => {
-            console.log('Toolbar: Loading project tree from local storage.');
+            console.info('Toolbar: Loading project tree from local storage.');
             const projectTree = persistenceService.readFromLocalStorage();
             if (!projectTree) return;
             this._projectTree = projectTree;
@@ -69,7 +69,7 @@ export class Toolbar {
         // Save to firebase
         const save_button = this.createButton({ icon: 'cloud_upload', label: 'Save to cloud', title: 'Save to cloud' });
         save_button.addEventListener('click', async () => {
-            console.log('Toolbar: Saving project tree to Firebase.');
+            console.info('Toolbar: Saving project tree to Firebase.');
             await persistenceService.writeToFirebase(this._projectTree);
         });
         this._container.appendChild(save_button);
@@ -77,7 +77,7 @@ export class Toolbar {
         // Load from firebase
         const load_button = this.createButton({ icon: 'cloud_download', label: 'Load from cloud', title: 'Load from cloud' });
         load_button.addEventListener('click', async () => {
-            console.log('Toolbar: Loading project tree from Firebase.');
+            console.info('Toolbar: Loading project tree from Firebase.');
             const projectTree = await persistenceService.readFromFirebase();
             if (!projectTree) return;
             this._projectTree = projectTree;

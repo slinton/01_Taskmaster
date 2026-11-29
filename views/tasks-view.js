@@ -25,7 +25,7 @@ export class TasksView {
         eventBus.subscribe('project-tree-changed', (projectTree, _publisher) => {
             if (!projectTree) return;
             if (this === _publisher) {
-                console.log('SELF PUBLISHER');
+                console.info('SELF PUBLISHER');
             }
             this._projectTree = projectTree;
             this._project = projectTree.selectedProject;
@@ -72,7 +72,7 @@ export class TasksView {
                 if (this._project.state === ProjectState.COMPLETED) {
                     this._project.state = ProjectState.ACTIVE;
                 }
-                console.log(`Creating new task: ${newTask.name}`);
+                console.info(`Creating new task: ${newTask.name}`);
                 this._project.addTask(newTask);
                 this._project.sortTasksByUncompleted();
                 this._project.changeStateToActiveIfAnyTaskNotCompleted();
@@ -81,7 +81,7 @@ export class TasksView {
                 newTaskInput.focus();
             }
             else if (event.key === 'Escape') {
-                console.log('Escape pressed, clearing input');
+                console.info('Escape pressed, clearing input');
                 newTaskInput.value = '';
             }
         });
@@ -204,7 +204,7 @@ export class TasksView {
 
     // Render the tasks view
     render() {
-        console.log(`TasksView: Rendering`);
+        console.info(`TasksView: Rendering`);
         this._container.replaceChildren();
 
         // Header

@@ -21,15 +21,15 @@ export class HomePage {
         this._hidden = true;
 
         eventBus.subscribe('show-page', (pageId, _publisher) => {
-            console.log(`Received show-page, id = ${pageId}`);
-            console.log()
+            console.info(`Received show-page, id = ${pageId}`);
+            console.info()
             if (this._container.id === pageId) {
-                console.log('HomePage showing');
+                console.info('HomePage showing');
                 this._container.classList.remove('hidden');
                 this._hidden = false;
             }
             else {
-                console.log('HomePage hiding');
+                console.info('HomePage hiding');
                 this._container.classList.add('hidden')
                 this._hidden = true;
             }

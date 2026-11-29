@@ -21,7 +21,7 @@ export class SubprojectsView {
         this._selectedDiv = null;
 
         eventBus.subscribe('project-tree-changed', (projectTree, _publisher) => {
-            //console.log(`SubprojectsView: Project tree changed:`, projectTree);
+            //console.info(`SubprojectsView: Project tree changed:`, projectTree);
             if (!projectTree) return;
             this._projectTree = projectTree;
             this._project = projectTree.selectedProject;
@@ -45,7 +45,7 @@ export class SubprojectsView {
         event.preventDefault();
         // Swap order of subprojects if Alt key is pressed
         if (event.altKey) {
-            console.log('Alt key pressed with ArrowUp');
+            console.info('Alt key pressed with ArrowUp');
             const subprojects = this._project.subprojects;
             [subprojects[currentIndex], subprojects[newIndex]] = [subprojects[newIndex], subprojects[currentIndex]];
             eventBus.publish('project-tree-changed', this._projectTree, this);
@@ -167,7 +167,7 @@ export class SubprojectsView {
         this._container.appendChild(itemsList);
 
         this._project.subprojects.forEach(subproject => {
-            console.log(`Creating subproject div for: ${subproject.name}`);
+            console.info(`Creating subproject div for: ${subproject.name}`);
             const subprojectDiv = this.createSubprojectDiv(subproject);
             itemsList.appendChild(subprojectDiv);
         });
@@ -176,7 +176,7 @@ export class SubprojectsView {
 
     // Render the subprojects view
     render() {
-        console.log(`SubprojectsView: Rendering`);
+        console.info(`SubprojectsView: Rendering`);
         this._container.replaceChildren();
 
         // Header

@@ -15,7 +15,7 @@ export class LocalStorageService {
 				data: projectTree,
 			};
 			localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-			console.log("LocalStorageService: write successful");
+			console.info("LocalStorageService: write successful");
 			eventBus.publish('message', 'Wrote project tree to local storage.');
 			return true;
 		} catch {

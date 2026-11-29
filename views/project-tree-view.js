@@ -27,7 +27,7 @@ export class ProjectTreeView {
     }
 
     render() {
-        console.log('ProjectTreeView: Rendering');
+        console.info('ProjectTreeView: Rendering');
         this._container.replaceChildren();
 
         const header = document.createElement('h1');

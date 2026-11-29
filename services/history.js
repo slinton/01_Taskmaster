@@ -28,18 +28,18 @@ export class History {
             // Skip if new state is unchanged
             if (this._index >= 0 &&
                 JSON.stringify(state) === JSON.stringify(this._stack[this._index])) {
-                console.log(`***** History:push No Changes; index = ${this._index}`);
+                console.error(`History: push with no changes; index = ${this._index}`);
                 // this.printStack();
                 return; 
             }
 
             this._stack.push(state);
             this._index++;
-            console.log(`History:push; index = ${this._index}`);
-            eventBus.publish('history-changed', this._index, this);
+            console.info(`History:push; index = ${this._index}`);
+            //entBus.publish('history-changed', this._index, this);
         }
         else {
-            console.log(`****History: No project tree available to push.`);
+            console.error(`****History: No project tree available to push.`);
         }
     }
 
@@ -59,7 +59,7 @@ export class History {
             eventBus.publish('project-tree-changed', this._projectTree, this);
         }
         else {
-            console.log(`****History: Cannot undo, already at the earliest state.`);
+            console.error(`****History: Cannot undo, already at the earliest state.`);
         }
     }
 
@@ -71,17 +71,17 @@ export class History {
             eventBus.publish('project-tree-changed', this._projectTree, this);
         }
         else {
-            console.log(`****History: Cannot redo, already at the latest state.`);
+            console.error(`****History: Cannot redo, already at the latest state.`);
         }
     }
 
     printStack() {
-        console.log(`\n\n*****History: Printing stack *****`);
-        console.log(`History: Stack size: ${this._stack.length}. Current index: ${this._index}`);
+        console.debug(`\n*****History: Printing stack *****`);
+        console.debug(`History: Stack size: ${this._stack.length}. Current index: ${this._index}`);
         this._stack.forEach((state, index) => {
-            console.log(`History: Stack[${index}]:`, state);
+            console.debug(`History: Stack[${index}]:`, state);
         });
-        console.log('History size:', this._stack.length);
+        console.debug(`History size:`, this._stack.length);
     }
 }
 

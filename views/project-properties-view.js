@@ -128,7 +128,7 @@ export class ProjectPropertiesView {
 
     // Render the project properties view
     render() {
-        console.log(`ProjectPropertiesView: Rendering`);
+        console.info(`ProjectPropertiesView: Rendering`);
         this._container.replaceChildren();
 
         // Empty project

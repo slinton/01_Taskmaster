@@ -19,16 +19,16 @@ export class SummaryPage {
         });
 
         eventBus.subscribe('show-page', (pageId, _publisher) => {
-            console.log(`Received show-page, id = ${pageId}`);
-            console.log()
+            console.info(`Received show-page, id = ${pageId}`);
+            console.info()
             if (this._container.id === pageId) {
-                console.log('SummaryPage showing');
+                console.info('SummaryPage showing');
                 this._container.classList.remove('hidden');
                 this._hidden = false;
                 this.render();
             }
             else {
-                console.log('SummaryPage hiding');
+                console.info('SummaryPage hiding');
                 this._container.classList.add('hidden')
                 this._hidden = true;
             }
@@ -153,7 +153,7 @@ export class SummaryPage {
             projectItem.className = 'project-item';
             projectItem.textContent = `${project.name}`;
             projectItem.addEventListener('click', () => {
-                console.log(`Project clicked: ${project.name}`);
+                console.info(`Project clicked: ${project.name}`);
                 this._projectTree.selectedProject = project;
                 eventBus.publish('project-tree-changed', this._projectTree, this);
                 eventBus.publish('show-page', 'home-page', this);

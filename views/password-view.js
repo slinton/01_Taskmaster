@@ -20,7 +20,7 @@ export class PasswordView {
         this._container.appendChild(okButton);
         okButton.type = 'button';
         okButton.addEventListener('click', () => {
-            console.log('OK button clicked');
+            console.info('OK button clicked');
         });
     }
 }
