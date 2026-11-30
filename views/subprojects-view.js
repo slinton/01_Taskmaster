@@ -126,6 +126,7 @@ export class SubprojectsView {
     createSubprojectDiv(subproject) {
         const subprojectDiv = document.createElement('div');
         subprojectDiv.className = 'subproject';
+        subprojectDiv.style.borderLeftColor = subproject.color;
         if (this._selectedSubproject === subproject) {
             subprojectDiv.classList.add('selected');
             this._selectedDiv = subprojectDiv;
@@ -156,6 +157,12 @@ export class SubprojectsView {
         // Delete button
         const deleteButtonElement = this.createDeleteButton(subproject);
         subprojectDiv.appendChild(deleteButtonElement);
+
+        // Color
+        // const colorIndicator = document.createElement('span');
+        // colorIndicator.className = 'subproject-color';
+        // colorIndicator.style.backgroundColor = subproject.color;
+        // subprojectDiv.appendChild(colorIndicator);
 
         return subprojectDiv;
     }

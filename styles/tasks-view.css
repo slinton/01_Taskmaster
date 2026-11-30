@@ -18,28 +18,55 @@
         background: hsl(210, 100%, 76%);
     }
 
-    .task {
+    .items-list {
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        gap: 0.5rem;
 
-        input[type="checkbox"] {
-            margin-right: 0.5rem;
-        }
+        .task {
+            display: flex;
+            align-items: center;
+            border: solid 1px gray;
+            border-radius: 0.25rem;
+            padding: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
 
-        input[type="text"] {
-            height: 1.2rem;
-            background: transparent;
-            border-style: none;
-            width: 100%;
-            font-size: 1rem;
-            border: none;
-            margin: 0;
+            input[type="checkbox"] {
+                margin-right: 0.5rem;
+            }
 
-            &:focus {
-                outline: none;
-                background: hsl(210, 100%, 76%);
+            input[type="text"] {
+                height: 1.2rem;
+                background: transparent;
+                border-style: none;
+                width: 100%;
+                font-size: 1rem;
+                border: none;
+                margin: 0;
+
+                &:focus {
+                    outline: none;
+                    background: hsl(210, 100%, 76%);
+                }
             }
         }
-    }
 
+    }
 }
+
+    /* .items-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        .task {
+            border: solid 1px gray;
+            border-radius: 0.25rem;
+            padding: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    } */

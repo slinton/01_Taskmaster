@@ -33,14 +33,14 @@
             outline-offset: 2px;
         }
     }
+}
 
-    .items-list {
+    /* .items-list {
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
 
-        .task,
-        .subproject {
+        .task {
             border: solid 1px gray;
             border-radius: 0.25rem;
             padding: 0.5rem;
@@ -48,5 +48,5 @@
             justify-content: space-between;
             align-items: center;
         }
-    }
+    } */
 }
