@@ -75,6 +75,7 @@ export class ProjectTreeView {
         }
 
         const projectName = document.createElement('span');
+        projectName.style.borderLeftColor = project.color;
         projectName.className = 'project-name';
         projectName.addEventListener('click', () => {
             this._projectTree.selectedProject = project;

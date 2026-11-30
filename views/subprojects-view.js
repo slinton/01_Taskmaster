@@ -67,6 +67,7 @@ export class SubprojectsView {
             if (event.key === 'Enter' && newSubprojectInput.value.trim() !== '') {
                 const newSubproject = new Project(newSubprojectInput.value.trim());
                 newSubproject.parent = this._project;
+                newSubproject.color = this._project.color;
                 this._project.subprojects.push(newSubproject);
                 this._project.changeStateToActiveIfAnyTaskNotCompleted();
                 newSubprojectInput.value = '';
