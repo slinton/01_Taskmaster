@@ -124,8 +124,16 @@ export class ProjectPropertiesView {
                 eventBus.publish('project-tree-changed', this._projectTree, this);
             }
         });
-
         header.append(projectNameInput);
+
+        const colorInput = document.createElement('input');
+        colorInput.type = 'color';
+        colorInput.value = this._project ? this._project.color : '#000000';
+        colorInput.addEventListener('change', () => {
+            this._project.color = colorInput.value;
+            eventBus.publish('project-tree-changed', this._projectTree, this);
+        });
+        header.append(colorInput);
 
         return header;
     }
@@ -144,6 +152,8 @@ export class ProjectPropertiesView {
     render() {
         console.info(`ProjectPropertiesView: Rendering`);
         this._container.replaceChildren();
+
+        this._container.style.borderLeftColor = this._project.color;
 
         // Empty project
         if (!this._project) {

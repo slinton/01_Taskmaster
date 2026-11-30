@@ -19,6 +19,7 @@ export class Project {
         this._tasks = [];
         this._state = ProjectState.NOT_STARTED;
         this._starred = false;
+        this._color = '#969696';
     }
 
     get name() {
@@ -59,6 +60,14 @@ export class Project {
 
     get starred() {
         return this._starred;
+    }
+
+    get color() {
+        return this._color;
+    }
+
+    set color(color) {
+        this._color = color;
     }
 
     set starred(starred) {

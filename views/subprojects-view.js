@@ -179,6 +179,8 @@ export class SubprojectsView {
         console.info(`SubprojectsView: Rendering`);
         this._container.replaceChildren();
 
+        this._container.style.borderLeftColor = this._project.color;
+
         this._container.addEventListener('click', () => {
             if (this._selectedDiv) {
                 this._selectedDiv.classList.remove('selected');
