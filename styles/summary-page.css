@@ -1,5 +1,5 @@
 #summary-page {
-    padding: 2rem;
+    padding-inline: 2rem;
 
     .summary-content {
         display: flex;

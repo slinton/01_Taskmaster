@@ -12,11 +12,11 @@ body {
 
 .app-body {
     min-height: 100dvh;
+    width: min(100%, max(80%, 1600px));
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     font: inherit;
     background: canvas;
-    max-width: 80%;
     margin: 0 auto;
 }
 

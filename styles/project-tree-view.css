@@ -1,6 +1,8 @@
 #project-tree-view {
     background: canvas;
     padding: 1rem;
+    min-height: 0;
+    overflow-y: auto;
 
     h1 {
         margin-bottom: 0.75rem;
